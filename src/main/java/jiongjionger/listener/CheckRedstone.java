@@ -420,6 +420,9 @@ implements Listener {
         message = message.replace("%Location%", formatLocation(location)).replace("%Player%", nameList);
         if (NeverLag.RedStoneMessage.booleanValue()) {
             Bukkit.getServer().broadcastMessage(message);
+            // 同步到其它子服：接收端灰化并加来源服前缀。
+            // 放在开关之内 —— 关掉本服播报时也不该往别的服发。
+            jiongjionger.util.CrossServerBroadcast.publish(message);
         }
         this.plugin.getLogger().info("[NeverLag] 广播：" + message);
     }
